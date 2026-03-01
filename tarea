@@ -1,0 +1,41 @@
+<?php
+
+require_once "Universe.php";
+require_once "Superhero.php";
+
+$marvel = new Universe(1, "Marvel", "Marvel Studios", "Universo de superhéroes de Marvel");
+$dc = new Universe(2, "DC", "DC Comics", "Universo de superhéroes de DC");
+
+$spiderman = new Superhero(1, "Spider-Man", "Peter Parker", "Spider abilities", 18, 1);
+$batman = new Superhero(2, "Batman", "Bruce Wayne", "Intelligence and combat", 35, 2);
+
+print_r($marvel->getData());
+print_r($dc->getData());
+print_r($spiderman->getData());
+print_r($batman->getData());
+
+<?php
+
+class Universe {
+
+    private $id;
+    private $name;
+    private $company;
+    private $description;
+
+    public function __construct($id, $name, $company, $description = null) {
+        $this->id = $id;
+        $this->name = $name;
+        $this->company = $company;
+        $this->description = $description;
+    }
+
+    public function getData() {
+        return [
+            "id" => $this->id,
+            "name" => $this->name,
+            "company" => $this->company,
+            "description" => $this->description
+        ];
+    }
+}
